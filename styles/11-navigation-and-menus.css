@@ -453,6 +453,16 @@ html[data-ma-glass-enabled="true"] :is(#mobileMenu, #coursesMenu, #contentMenu, 
   -webkit-backdrop-filter: var(--mag-material-raised) !important;
 }
 
+/* The site inks category headings in a fixed navy and sequence labels in a
+   fixed gray, both of which disappear on the dark menu glass. */
+html[data-ma-glass-enabled="true"] #coursesMenu .coursesMenu-categoryHeader {
+  color: var(--mag-text) !important;
+}
+
+html[data-ma-glass-enabled="true"] #coursesMenu :is(.coursesMenu-courseSequence, span) {
+  color: var(--mag-text-muted) !important;
+}
+
 html[data-ma-glass-enabled="true"] #userHeader {
   color: var(--mag-accent-strong) !important;
   background: var(--mag-accent-soft) !important;
@@ -462,7 +472,9 @@ html[data-ma-glass-enabled="true"] #userHeader {
 html[data-ma-glass-enabled="true"][data-ma-glass-page="topic"] #userHeader {
   display: grid !important;
   place-items: center !important;
-  margin-top: 0 !important;
+  /* Keep the site's own lift so the avatar is centered in the 48px bar,
+     matching /learn; without it the circle hangs below the header edge. */
+  margin-top: -8px !important;
   margin-right: 0 !important;
   line-height: normal !important;
 }

@@ -774,6 +774,7 @@ html[data-ma-glass-enabled="true"][data-ma-glass-page="topic"] #lessonContent .s
   .questionWidget-helpButton,
   .questionWidget-calculatorInstructions,
   .questionWidget-feedback,
+  .explanationHeader,
   .questionWidget-explanationHeader,
   .questionWidget-proofHeader,
   .questionWidget-timeElapsedLabel
@@ -789,7 +790,7 @@ html[data-ma-glass-enabled="true"][data-ma-glass-page="topic"] #lessonContent .s
   color: var(--mag-text-soft) !important;
 }
 
-html[data-ma-glass-enabled="true"][data-ma-glass-page="topic"] #lessonContent :is(hr, .questionWidget-explanationHeader, .questionWidget-proofHeader) {
+html[data-ma-glass-enabled="true"][data-ma-glass-page="topic"] #lessonContent :is(hr, .explanationHeader, .questionWidget-explanationHeader, .questionWidget-proofHeader) {
   border-color: var(--mag-line) !important;
 }
 

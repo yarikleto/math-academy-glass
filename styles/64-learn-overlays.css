@@ -206,14 +206,17 @@ html[data-ma-glass-enabled="true"][data-ma-glass-page="learn"] .questionExplanat
 }
 
 /* Raster lesson graphics are authored for white paper and often contain
-   semantic line colors. In dark mode, reduce the paper glare without
-   inverting or recoloring the instructional content. */
-html[data-ma-glass-enabled="true"][data-ma-glass-page="learn"][data-ma-glass-theme="dark"] :is(
-  .question,
-  .questionWidget,
-  .questionText,
-  .questionExplanation
-) img[src*="/graphics/"] {
+   semantic line colors. Most are transparent PNGs whose black axes and labels
+   vanish on dark glass; the rest have their own white or pale fill. Every
+   lesson graphic is served from /graphics/ inside a .graphic wrapper, whatever
+   surface hosts it (tutorial, example, question, list), so match the image
+   itself rather than its container and give all of them the same paper. In
+   dark mode, reduce the paper glare without inverting or recoloring the
+   instructional content. */
+html[data-ma-glass-enabled="true"]:is([data-ma-glass-page="learn"], [data-ma-glass-page="topic"])[data-ma-glass-theme="dark"] :is(
+  .graphic img,
+  img[src*="/graphics/"]
+) {
   border: 1px solid rgba(219, 229, 255, 0.14) !important;
   border-radius: 10px !important;
   background: #fff !important;
